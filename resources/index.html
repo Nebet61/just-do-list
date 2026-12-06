@@ -273,20 +273,6 @@ textarea.in{resize:none}
   <ul class="alist" id="alist"></ul>
   <p style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><button class="btn sm" id="addArea"><svg class="ic"><use href="#i-plus"/></svg>Add area</button><span class="small" id="areaMax" hidden>4 areas max</span></p>
   <label class="rowf"><span>Dailies reset at</span><select class="in" id="sReset"></select></label>
-  <div id="perfBox" hidden>
-   <h3>Performance</h3>
-   <p class="small" id="perfInfo">Measuring…</p>
-   <div id="rendBox" hidden>
-    <label class="rowf" style="margin-top:8px"><span>Rendering mode</span><select class="in" id="rendSel">
-     <option value="default">Default</option>
-     <option value="no-dcomp">Classic presentation</option>
-     <option value="d3d11on12">Direct3D 12</option>
-     <option value="gl">OpenGL</option>
-    </select></label>
-    <p class="small" style="margin-top:6px">If it feels choppy, try each mode and keep the smoothest one.</p>
-    <p id="rendRestart" hidden style="margin-top:8px"><button class="btn sm acc" id="rendRestartBtn">Restart to apply</button></p>
-   </div>
-  </div>
   <div id="sHot" hidden>
    <p class="small"><kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>T</kbd> opens Just-do list from anywhere. <span id="hotState"></span></p>
    <p style="margin-top:8px"><button class="btn sm" id="hotBtn">Turn on</button></p>
@@ -823,25 +809,7 @@ $('#addArea').onclick = () => {
 const sReset = $('#sReset');
 sReset.innerHTML = Array.from({ length: 24 }, (_, h) => `<option value="${h}">${pad(h)}:00</option>`).join('');
 const closeS = () => { flush(); hideModal($('#settings'), () => { $('#impBox').hidden = true; $('#impOpen').setAttribute('aria-expanded', 'false'); $('#openSet').focus(); }); };
-$('#openSet').onclick = () => { sReset.value = String(cfg.resetHour); renderAreas(); showModal($('#settings')); $('#sClose').focus(); measurePerf(); };
-/* desktop app only: show monitor refresh rate, real frame rate and whether the graphics card is drawing */
-function measurePerf() {
-  const P = window.stationPerf;
-  let info = {}; try { info = P ? P.info() || {} : {}; } catch (e) {}
-  $('#perfBox').hidden = false;
-  if (P) { $('#rendBox').hidden = false; $('#rendSel').value = info.renderer || 'default'; }
-  const out = $('#perfInfo'); out.textContent = 'Measuring…';
-  let n = 0; const t0 = performance.now();
-  const tick = now => { n++; if (now - t0 < 1000) requestAnimationFrame(tick); else {
-    const fps = Math.round(n * 1000 / (now - t0)), gpu = /^enabled/.test(info.gpu || '');
-    out.textContent = (info.hz ? 'Monitor ' + info.hz + ' Hz · ' : '') + 'running at ' + fps + ' FPS' + (P ? ' · graphics card ' + (gpu ? 'on' : 'off (drawing on the processor)') : '');
-  } };
-  requestAnimationFrame(tick);
-}
-if (window.stationPerf) {
-  $('#rendSel').onchange = e => { try { window.stationPerf.setRenderer(e.target.value); } catch (x) {} $('#rendRestart').hidden = false; };
-  $('#rendRestartBtn').onclick = () => { flush(); window.stationPerf.restart(); };
-}
+$('#openSet').onclick = () => { sReset.value = String(cfg.resetHour); renderAreas(); showModal($('#settings')); $('#sClose').focus(); };
 
 $('#sClose').onclick = closeS;
 $('#settings').addEventListener('click', e => { if (e.target.id === 'settings') closeS(); });
