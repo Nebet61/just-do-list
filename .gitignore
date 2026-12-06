@@ -1,0 +1,11 @@
+node_modules/
+bin/
+dist/
+resources/js/neutralino.js
+resources/js/neutralino.d.ts
+.storage/
+.tmp/
+*.log
+neutralinojs.log
+.DS_Store
+Thumbs.db

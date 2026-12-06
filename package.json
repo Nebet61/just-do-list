@@ -1,0 +1,18 @@
+{
+  "name": "just-do-list",
+  "version": "1.0.0",
+  "description": "A cozy, minimal to-do app for Windows: areas, dailies, drag to reorder, saved to a file on your PC.",
+  "author": "Ander",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "setup": "neu update",
+    "start": "neu run",
+    "build": "neu build --release --embed-resources && node scripts/finish-exe.js"
+  },
+  "devDependencies": {
+    "@neutralinojs/neu": "^11.8.0",
+    "pe-library": "^1.0.1",
+    "resedit": "^2.0.3"
+  }
+}
